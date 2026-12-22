@@ -66,3 +66,52 @@ document.querySelector('#again').onclick=()=>{
  card.hidden=true;welcome.hidden=false;welcome.classList.remove('open')
  unwrap.disabled=false;unwrap.focus({preventScroll:true});window.scrollTo(0,0)
 }
+
+// Motion is processed only on this device. Require repeated changes in direction.
+const enable=document.querySelector('#enable'),hint=document.querySelector('#hint')
+let allowed=!!window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission
+let previous,peak,timer
+function stopMotion(){
+ clearTimeout(timer)
+ removeEventListener('devicemotion',motion)
+ previous=peak=null
+}
+function motion(e){
+ const a=e.accelerationIncludingGravity?.x!=null?e.accelerationIncludingGravity:e.acceleration
+ if(!a || ![a.x,a.y,a.z].every(Number.isFinite))return
+ clearTimeout(timer)
+ if(!hint.textContent)hint.textContent='Or shake your phone to unwrap'
+ const now=performance.now(),v=[a.x,a.y,a.z]
+ if(previous && now-previous.time<250){
+  const delta=v.map((n,i)=>n-previous.v[i])
+  if(Math.hypot(...delta)>7){
+   if(peak && now-peak.time<600 && now-peak.time>55 &&
+      delta.reduce((sum,n,i)=>sum+n*peak.delta[i],0)<-28){
+    unwrap.click()
+    return
+   }
+   if(!peak || now-peak.time>55)peak={delta,time:now}
+  }
+ }
+ previous={v,time:now}
+}
+function listen(){
+ stopMotion()
+ if(!allowed || document.hidden || unwrap.disabled)return
+ hint.textContent=''
+ addEventListener('devicemotion',motion)
+ timer=setTimeout(()=>{stopMotion();hint.textContent=''},4000)
+}
+if(navigator.maxTouchPoints && window.DeviceMotionEvent){
+ enable.hidden=allowed
+ enable.onclick=async()=>{
+  try{allowed=await DeviceMotionEvent.requestPermission()==='granted'}catch{allowed=false}
+  enable.hidden=true
+  if(allowed)listen()
+  else hint.textContent='Motion unavailable. Tap the present instead.'
+ }
+ document.addEventListener('visibilitychange',listen)
+ document.querySelector('#again').addEventListener('click',listen)
+ unwrap.addEventListener('click',stopMotion)
+ listen()
+}

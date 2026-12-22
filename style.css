@@ -32,3 +32,10 @@ a{color:inherit;text-underline-offset:4px}
 .date{margin:14px 0 0}
 #again{padding:14px;text-decoration:underline;text-underline-offset:3px;color:#8a2637}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#enable,#hint{color:#fff3d8;font:1rem/1.35 Georgia,serif;margin:6px auto 0;padding:12px}
+#enable{text-decoration:underline;text-underline-offset:4px}
+#hint:empty{display:none}
+.open #hint,.open #enable{visibility:hidden}
+#unwrap svg{animation:wiggle 4.5s 1s infinite;transform-origin:50% 80%}
+.open #unwrap svg{animation:wiggle .85s 1}
+@keyframes wiggle{0%,20%,100%{transform:rotate(0)}4%,12%{transform:rotate(-4deg)}8%,16%{transform:rotate(4deg)}}
