@@ -1,11 +1,63 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>A Little Christmas Surprise</title>
-<style>
-*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100svh;background:#12392f;color:#163f34;text-align:center;padding:1.25rem}
-main{width:min(100%,31rem);background:#fffbf1;padding:clamp(2rem,7vh,5rem) 1.6rem;outline:1px solid #bb9459;outline-offset:-12px;box-shadow:0 12px 42px #021b184d}
-img{width:min(80%,18rem)}header{margin:1.6rem 0 1rem;font: .8rem Arial,sans-serif;letter-spacing:.23em;color:#921b32}
-h1{font:normal clamp(2.15rem,9vw,3.8rem)/1.02 Baskerville,Georgia,serif;letter-spacing:-.04em;margin:0}
-p{font:1.15rem/1.5 Georgia,serif;margin:1.6rem auto 0;max-width:18em}footer{font:italic 1.6rem Baskerville,Georgia,serif;color:#921b32;margin-top:2rem}
-</style>
-<main><img src="bow.svg" alt=""><header>CHRISTMAS POST</header><h1>Still wrapping<br>your surprise…</h1><p>Keep your card and scan it again soon to open your gift.</p><footer>Merry Christmas!</footer></main></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#062e27">
+<title>For Annis • A little Christmas surprise</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="gift.js"></script>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<section id="welcome">
+<h1>Merry Christmas,<span>Annis</span></h1>
+<button id="unwrap">
+<svg viewBox="0 0 360 295" aria-hidden="true">
+<defs>
+<linearGradient id="paper" x2="1" y2=".3"><stop stop-color="#640b20"/><stop offset=".25" stop-color="#b7253c"/><stop offset=".66" stop-color="#94122a"/><stop offset="1" stop-color="#55081b"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#99521d"/><stop offset=".12" stop-color="#eeb562"/><stop offset=".36" stop-color="#fff0b7"/><stop offset=".65" stop-color="#e2a04b"/><stop offset=".93" stop-color="#a46422"/><stop offset="1" stop-color="#ffdc8a"/></linearGradient>
+<linearGradient id="silk" x2=".28" y2="1"><stop stop-color="#ad6327"/><stop offset=".17" stop-color="#ffea9d"/><stop offset=".36" stop-color="#ebad52"/><stop offset=".6" stop-color="#99501d"/><stop offset=".8" stop-color="#ffdc91"/><stop offset="1" stop-color="#935121"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#240012" stop-opacity=".85"/><stop offset="1" stop-color="#26000e" stop-opacity="0"/></linearGradient>
+<pattern id="stars" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M12 5v14m-7-7h14m-12-5 10 10M7 17 17 7" stroke="#ffda91" stroke-width="1"/><circle cx="35" cy="35" r="1.7" fill="#ffda91"/></pattern>
+<g id="loop">
+<path fill="url(#silk)" stroke="#ffdc86" d="M180 98C140 36 95 5 77 35S67 114 180 98"/>
+<path fill="#713115" d="M174 96C113 82 75 38 76 62S113 106 174 96"/>
+<path fill="url(#gold)" d="M179 96Q130 63 81 53Q115 61 175 100Z"/>
+<path fill="url(#silk)" d="M180 94C121 82 113 138 43 139L71 150 66 174C116 161 123 103 180 107Z"/>
+<path fill="none" stroke="#ffe8ae" d="M175 95C121 83 113 138 43 139"/>
+</g>
+</defs>
+<g id="box">
+<rect x="64" y="130" width="232" height="143" rx="4" fill="url(#paper)"/>
+<path fill="url(#stars)" opacity=".6" d="M64 130h232v140H64z"/>
+<path fill="url(#gold)" d="M156 130h48v143h-48z"/>
+<path fill="url(#shade)" d="M64 141h232v28H64z"/>
+</g>
+<g id="lid">
+<rect x="54" y="98" width="252" height="48" rx="4" fill="url(#paper)" stroke="#cb5461"/>
+<path fill="url(#stars)" opacity=".7" d="M54 100h252v45H54z"/>
+<path fill="url(#gold)" d="M155 98h50v48h-50z"/>
+<g id="ribbon"><use href="#loop"/><use href="#loop" transform="translate(360 0) scale(-1 1)"/>
+<rect x="162" y="79" width="36" height="36" rx="11" fill="url(#gold)" stroke="#ffd689"/></g>
+</g>
+</svg>
+<span>Tap to unwrap</span>
+</button>
+</section>
+<article hidden>
+<img src="bow.svg" alt="" width="162" height="72">
+<p class="script">Dear Annis,</p>
+<p class="note">This Christmas, I hope you take a little time just for yourself. Close your eyes, let your shoulders drop and enjoy every minute.</p>
+<hr>
+<h2 tabindex="-1">Japanese Head Spa</h2>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Japanese+Head+Spa+Strandv%C3%A4gen+15+Stockholm" target="_blank" rel="noopener noreferrer">Strandvägen 15, Stockholm</a>
+<p class="info">Choose your treatment and time. Use your gift card online or bring it to the spa.</p>
+<a class="book" href="https://www.bokadirekt.se/places/japanese-head-spa-stockholm-strandvagen-15-56363" target="_blank" rel="noopener noreferrer">Book on Bokadirekt</a>
+<p class="date">Valid through 22 December 2027</p>
+<button id="again">Replay unwrapping</button>
+</article>
+</main>
+</body></html>
