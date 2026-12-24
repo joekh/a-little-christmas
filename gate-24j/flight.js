@@ -118,6 +118,24 @@ if(navigator.maxTouchPoints && window.DeviceMotionEvent){
 const movie=card.querySelector('video')
 const ticket=document.querySelector('#ticket'),controls=document.querySelector('#controls')
 const play=document.querySelector('#play')
+const sound=document.querySelector('#sound')
+function updateSound(){
+ sound.textContent=movie.muted?'Unmute':'Mute'
+}
+sound.onclick=()=>{
+ movie.muted=!movie.muted
+ updateSound()
+}
+movie.onvolumechange=updateSound
+function playFilm(){
+ movie.play().catch(error=>{
+  if(movie.hidden || error.name==='AbortError')return
+  if(error.name==='NotAllowedError'){
+   controls.classList.add('waiting')
+   play.textContent=movie.muted?'Play film':'Play with sound'
+  }else reveal()
+ })
+}
 function reveal(){
  movie.pause();movie.hidden=true;controls.hidden=true;ticket.hidden=false
  card.classList.remove('screen')
@@ -131,14 +149,14 @@ function startFilm(replay=false){
  if(reduced.matches && !replay){
   reveal();return
  }
- movie.play().catch(()=>{play.textContent='Play film'})
+ playFilm()
  play.focus({preventScroll:true})
 }
-movie.onplaying=()=>play.textContent='Pause'
+movie.onplaying=()=>{controls.classList.remove('waiting');play.textContent='Pause'}
 movie.onpause=()=>play.textContent='Play film'
 movie.onended=reveal
 movie.onerror=()=>{if(!card.hidden)reveal();document.querySelector('#replay').hidden=true}
-play.onclick=()=>movie.paused?movie.play().catch(reveal):movie.pause()
+play.onclick=()=>movie.paused?playFilm():movie.pause()
 document.querySelector('#skip').onclick=reveal
 document.querySelector('#replay').onclick=()=>startFilm(true)
 movie.lastElementChild.onerror=()=>{if(!movie.currentSrc)movie.onerror()}

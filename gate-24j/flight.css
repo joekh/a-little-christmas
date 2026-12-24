@@ -8,3 +8,7 @@ video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#142741;box-sha
 #ticket h2{margin-bottom:20px}
 #ticket .book{font:1rem Georgia;background:#182f4a}
 #ticket .book[hidden]{display:none}
+#controls button{min-height:44px;padding:10px 6px}
+#controls{flex-wrap:wrap}
+#controls.waiting #play{background:#ffdf9c;color:#142741;border-radius:26px;padding:10px 16px}
+#controls.waiting #sound{display:none}
