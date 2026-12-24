@@ -1,0 +1,10 @@
+canvas{background:radial-gradient(ellipse at 50% 53%,#305574,#142741 56%,#071427)}
+h1 span{font-size:1.75em}
+article.screen{background:transparent;outline:none;padding:0;box-shadow:none;width:min(94vw,calc((100svh - 110px)*.5625),490px);animation:none}
+video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#142741;box-shadow:0 12px 30px #05132b66}
+#controls:not([hidden]){display:flex;justify-content:space-evenly}
+#controls button{color:#fff3dc;font:1rem Georgia;padding:14px 8px}
+.caps{font: .8rem Arial;letter-spacing:.14em;color:#a52c32;margin:0 0 25px;border-bottom:1px dashed #bb965f;padding-bottom:20px}
+#ticket h2{margin-bottom:20px}
+#ticket .book{font:1rem Georgia;background:#182f4a}
+#ticket .book[hidden]{display:none}

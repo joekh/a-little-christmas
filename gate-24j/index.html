@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#062e27">
+<title>For Johanna • A little Christmas surprise</title>
+<link rel="stylesheet" href="../style.css?v=3">
+<script defer src="flight.js"></script>
+<link rel="stylesheet" href="flight.css"></head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<section id="welcome">
+<h1>Merry Christmas,<span>baby</span></h1>
+<button id="unwrap">
+<svg viewBox="0 0 360 295" aria-hidden="true">
+<defs>
+<linearGradient id="paper" x2="1" y2=".3"><stop stop-color="#640b20"/><stop offset=".25" stop-color="#b7253c"/><stop offset=".66" stop-color="#94122a"/><stop offset="1" stop-color="#55081b"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#99521d"/><stop offset=".12" stop-color="#eeb562"/><stop offset=".36" stop-color="#fff0b7"/><stop offset=".65" stop-color="#e2a04b"/><stop offset=".93" stop-color="#a46422"/><stop offset="1" stop-color="#ffdc8a"/></linearGradient>
+<linearGradient id="silk" x2=".28" y2="1"><stop stop-color="#ad6327"/><stop offset=".17" stop-color="#ffea9d"/><stop offset=".36" stop-color="#ebad52"/><stop offset=".6" stop-color="#99501d"/><stop offset=".8" stop-color="#ffdc91"/><stop offset="1" stop-color="#935121"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#240012" stop-opacity=".85"/><stop offset="1" stop-color="#26000e" stop-opacity="0"/></linearGradient>
+<pattern id="stars" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M12 5v14m-7-7h14m-12-5 10 10M7 17 17 7" stroke="#ffda91" stroke-width="1"/><circle cx="35" cy="35" r="1.7" fill="#ffda91"/></pattern>
+<g id="loop">
+<path fill="url(#silk)" stroke="#ffdc86" d="M180 98C140 36 95 5 77 35S67 114 180 98"/>
+<path fill="#713115" d="M174 96C113 82 75 38 76 62S113 106 174 96"/>
+<path fill="url(#gold)" d="M179 96Q130 63 81 53Q115 61 175 100Z"/>
+<path fill="url(#silk)" d="M180 94C121 82 113 138 43 139L71 150 66 174C116 161 123 103 180 107Z"/>
+<path fill="none" stroke="#ffe8ae" d="M175 95C121 83 113 138 43 139"/>
+</g>
+</defs>
+<g id="box">
+<rect x="64" y="130" width="232" height="143" rx="4" fill="url(#paper)"/>
+<path fill="url(#stars)" opacity=".6" d="M64 130h232v140H64z"/>
+<path fill="url(#gold)" d="M156 130h48v143h-48z"/>
+<path fill="url(#shade)" d="M64 141h232v28H64z"/>
+</g>
+<g id="lid">
+<rect x="54" y="98" width="252" height="48" rx="4" fill="url(#paper)" stroke="#cb5461"/>
+<path fill="url(#stars)" opacity=".7" d="M54 100h252v45H54z"/>
+<path fill="url(#gold)" d="M155 98h50v48h-50z"/>
+<g id="ribbon"><use href="#loop"/><use href="#loop" transform="translate(360 0) scale(-1 1)"/>
+<rect x="162" y="79" width="36" height="36" rx="11" fill="url(#gold)" stroke="#ffd689"/></g>
+</g>
+</svg>
+<span>Tap to unwrap</span>
+</button>
+<button id="enable" hidden>Enable shake to unwrap</button><div id="hint" role="status"></div></section>
+<article hidden>
+<video muted playsinline preload="auto" aria-label="Johanna’s Christmas film"><source src="journey.mp4" type="video/mp4"><source src="journey.webm" type="video/webm"></video>
+<div id="controls"><button id="play">Play film</button><button id="skip">Skip to gift</button></div>
+<section id="ticket" hidden>
+<p class="caps">CHRISTMAS AIRLINES &nbsp; ✈ &nbsp; 24J</p>
+<p class="script">Johanna,</p>
+<h2 tabindex="-1">We’re going to Japan!</h2>
+<p class="note">I want to get lost in tiny side streets with you, eat ramen at midnight and see Mount Fuji from a train window.</p>
+<p class="note">And yes, there’s room for snacks.</p>
+<button class="book" id="replay">Watch again</button>
+<button id="again">Wrap it back up</button>
+</section>
+</article></main></body></html>
